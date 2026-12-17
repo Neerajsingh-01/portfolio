@@ -1,7 +1,13 @@
 import './App.css'
+import SiteHeader from './components/layout/SiteHeader.jsx'
 
 function App() {
-  return <main className="portfolio-shell" id="main-content" />
+  return (
+    <>
+      <SiteHeader />
+      <main className="portfolio-shell" id="main-content" />
+    </>
+  )
 }
 
 export default App
