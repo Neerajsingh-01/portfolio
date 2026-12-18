@@ -1,0 +1,198 @@
+.about-section {
+  position: relative;
+  padding-block: clamp(5rem, 11vw, 9rem) clamp(4.5rem, 9vw, 7rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.about-section__lead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 8vw, 8rem);
+  align-items: end;
+}
+
+.about-section__heading-block {
+  max-width: 32rem;
+}
+
+.about-section__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-section__eyebrow > span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-purple);
+}
+
+.about-section__title {
+  max-width: 9ch;
+  color: var(--color-ink);
+  font-size: clamp(2.75rem, 6.4vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.96;
+}
+
+.about-section__introduction {
+  position: relative;
+  max-width: 40rem;
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+  border-left: 2px solid var(--color-coral);
+}
+
+.about-section__intro {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.48;
+}
+
+.about-section__body {
+  max-width: 35rem;
+  margin-top: 1rem;
+  color: var(--color-muted);
+}
+
+.about-section__details {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  margin-top: clamp(3.5rem, 8vw, 6.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.about-section__detail-label {
+  margin-bottom: 0.8rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-section__education-degree {
+  color: var(--color-blue);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.about-section__education-school {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  margin-top: 0.4rem;
+  color: var(--color-ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.about-section__education-school span {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.about-section__campus-copy {
+  max-width: 42rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.about-section__detail-mark {
+  position: absolute;
+  right: 0;
+  top: 1.35rem;
+  color: var(--color-coral);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.about-section__reveal {
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition:
+    opacity 650ms var(--ease-standard),
+    transform 650ms var(--ease-standard);
+}
+
+.about-section.is-visible .about-section__introduction {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-section.is-visible .about-section__education {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 90ms;
+}
+
+.about-section.is-visible .about-section__campus {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 160ms;
+}
+
+@media (max-width: 760px) {
+  .about-section__lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .about-section__title {
+    max-width: 11ch;
+  }
+
+  .about-section__details {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-section {
+    padding-block: 4.5rem 4rem;
+  }
+
+  .about-section__introduction {
+    padding-left: 1rem;
+  }
+
+  .about-section__details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-right: 2.5rem;
+  }
+
+  .about-section__campus-copy {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section__reveal,
+  .about-section.is-visible .about-section__introduction,
+  .about-section.is-visible .about-section__education,
+  .about-section.is-visible .about-section__campus {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

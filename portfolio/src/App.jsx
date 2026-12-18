@@ -1,6 +1,7 @@
 import './App.css'
 import SiteHeader from './components/layout/SiteHeader.jsx'
 import HeroSection from './components/sections/HeroSection.jsx'
+import AboutSection from './components/sections/AboutSection.jsx'
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       <SiteHeader />
       <main className="portfolio-shell" id="main-content">
         <HeroSection />
+        <AboutSection />
       </main>
     </>
   )
